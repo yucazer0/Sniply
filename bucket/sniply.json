@@ -1,10 +1,10 @@
 {
     "version": "1.1.1",
     "description": "Copy or translate text from any part of your Windows screen using Windows OCR.",
-    "homepage": "https://github.com/yucazer0/SnipLingo",
+    "homepage": "https://github.com/yucazer0/Sniply",
     "license": "Freeware",
-    "url": "https://github.com/yucazer0/SnipLingo/releases/download/v1.1.1/Sniply.exe",
-    "hash": "087f13b1bb96c6d2ed9639cb838c3db3a591d7b90301f9257ec848c306c97cf9",
+    "url": "https://github.com/yucazer0/Sniply/releases/download/v1.1.1/Sniply.exe",
+    "hash": "aa9b078a14e9a80619e5708bdd235cd1b863a5d4c9248d64637a6d06c4912242",
     "bin": "Sniply.exe",
     "shortcuts": [
         [
@@ -15,6 +15,6 @@
     "persist": "ayarlar.ini",
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/yucazer0/SnipLingo/releases/download/v$version/Sniply.exe"
+        "url": "https://github.com/yucazer0/Sniply/releases/download/v$version/Sniply.exe"
     }
 }
