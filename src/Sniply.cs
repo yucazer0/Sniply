@@ -1251,6 +1251,7 @@ namespace Sniply
                 if (ikonYeni != null) ikonYeni.Dispose();
             }
             base.Dispose(disposing);
+            if (disposing) Tema.Temizle();
         }
 
         // ---- yakalama
@@ -1678,7 +1679,7 @@ namespace Sniply
                 ogeler.Add(detay);
                 TusDugmesi k = new TusDugmesi();
                 k.AccessibleName = islem;
-                k.Font = new Font("Segoe UI Semibold", 10F);
+                k.Font = Tema.YaziTipi("Segoe UI Semibold", 10F, FontStyle.Regular);
                 k.Location = new Point(279, y + 12);
                 k.Size = new Size(189, 40);
                 k.TabIndex = i;
@@ -1756,7 +1757,7 @@ namespace Sniply
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(506, 514);
-            Font = new Font("Segoe UI", 9F);
+            Font = Tema.YaziTipi(9F, false);
             foreach (Control c in ogeler) { Tema.Bicim(c, c.Text == "Başlat"); Controls.Add(c); }
 
             Text = "Sniply";
@@ -1795,6 +1796,12 @@ namespace Sniply
         {
             base.OnPaint(e);
             Tema.SatirlariCiz(e.Graphics, ClientSize.Width / 506f);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+            if (disposing) Tema.Temizle();
         }
 
         // ---- sürüm / güncelleme satırı (sol alt)
@@ -2023,7 +2030,7 @@ namespace Sniply
 
             Label baslik = new Label();
             baslik.Text = "Başka bir dil nasıl eklenir?";
-            baslik.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            baslik.Font = Tema.YaziTipi(12F, true);
             baslik.AutoSize = true;
             baslik.Location = new Point(18, 14);
             ogeler.Add(baslik);
@@ -2046,7 +2053,7 @@ namespace Sniply
             }
             Label kuruluYazi = new Label();
             kuruluYazi.Text = "Şu an kurulu diller: " + (kurulu.Length > 0 ? kurulu.ToString() : "hiçbiri");
-            kuruluYazi.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            kuruluYazi.Font = Tema.YaziTipi(9F, true);
             kuruluYazi.Location = new Point(20, 168);
             kuruluYazi.Size = new Size(500, 34);
             ogeler.Add(kuruluYazi);
@@ -2075,7 +2082,7 @@ namespace Sniply
             komut = new TextBox();
             komut.Multiline = true;
             komut.ReadOnly = true;
-            komut.Font = new Font("Consolas", 9F);
+            komut.Font = Tema.YaziTipi("Consolas", 9F, FontStyle.Regular);
             komut.BackColor = SystemColors.Window;
             komut.Location = new Point(20, 260);
             komut.Size = new Size(500, 40);
@@ -2125,7 +2132,7 @@ namespace Sniply
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(540, 546);
-            Font = new Font("Segoe UI", 9F);
+            Font = Tema.YaziTipi(9F, false);
             foreach (Control c in ogeler) { Tema.Bicim(c, c.Text == "Başlat"); Controls.Add(c); }
 
             Tema.Pencere(this);
@@ -2504,6 +2511,36 @@ namespace Sniply
             return Math.Max(0.05, s);
         }
 
+        // Dört köşeden ötekilere en yakın rengi seçer; tek köşe çizgiye ya da harfe denk gelse de arka planı korur.
+        private static Color KenarRengi(Bitmap kaynak)
+        {
+            int x1 = Math.Max(0, kaynak.Width - 1);
+            int y1 = Math.Max(0, kaynak.Height - 1);
+            Color[] koseler = new Color[]
+            {
+                kaynak.GetPixel(0, 0),
+                kaynak.GetPixel(x1, 0),
+                kaynak.GetPixel(0, y1),
+                kaynak.GetPixel(x1, y1)
+            };
+            int enIyi = 0;
+            int enAz = int.MaxValue;
+            for (int i = 0; i < 4; i++)
+            {
+                int toplam = 0;
+                for (int j = 0; j < 4; j++)
+                {
+                    if (i == j) continue;
+                    toplam += Math.Abs(koseler[i].R - koseler[j].R)
+                            + Math.Abs(koseler[i].G - koseler[j].G)
+                            + Math.Abs(koseler[i].B - koseler[j].B);
+                }
+                if (toplam < enAz) { enAz = toplam; enIyi = i; }
+            }
+            Color c = koseler[enIyi];
+            return Color.FromArgb(255, c.R, c.G, c.B);
+        }
+
         private static Bitmap Hazirla(Bitmap kaynak, double olcek)
         {
             int g = Math.Max(1, (int)Math.Round(kaynak.Width * olcek));
@@ -2511,7 +2548,7 @@ namespace Sniply
             Bitmap b = new Bitmap(g + 2 * KENAR, y + 2 * KENAR, PixelFormat.Format32bppArgb);
             using (Graphics gr = Graphics.FromImage(b))
             {
-                gr.Clear(Color.FromArgb(255, kaynak.GetPixel(0, 0))); // kenar boşluğu arka plan renginde olsun
+                gr.Clear(KenarRengi(kaynak)); // kenar boşluğu arka plan renginde olsun
                 gr.InterpolationMode = Math.Abs(olcek - 1.0) < 0.001
                     ? InterpolationMode.NearestNeighbor
                     : InterpolationMode.HighQualityBicubic;
@@ -3000,7 +3037,7 @@ namespace Sniply
     // çalışan dosyanın yerine koyar. Yeni sürüm yayınlamak için: SURUM'u artır, release.ps1'i çalıştır.
     internal static class Guncelleme
     {
-        public const string SURUM = "1.1.0";
+        public const string SURUM = "1.1.1";
         private const string SON_SURUM = "https://api.github.com/repos/yucazer0/SnipLingo/releases/latest";
         private const string DOSYA = "Sniply.exe";            // sürümdeki dosyanın adı
         private const int SURE = 15000;                          // ms: sürüm sorgusu en çok bu kadar sürer

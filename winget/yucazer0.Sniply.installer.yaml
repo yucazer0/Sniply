@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: yucazer0.Sniply
+PackageVersion: 1.1.1
+InstallerType: portable
+Commands:
+- sniply
+Installers:
+- Architecture: neutral
+  InstallerUrl: https://github.com/yucazer0/SnipLingo/releases/download/v1.1.1/Sniply.exe
+  InstallerSha256: 087F13B1BB96C6D2ED9639CB838C3DB3A591D7B90301F9257EC848C306C97CF9
+ManifestType: installer
+ManifestVersion: 1.6.0

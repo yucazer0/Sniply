@@ -19,7 +19,7 @@ Press a shortcut and drag a rectangle around text in an image, a paused video, a
 
 Sniply runs on Windows 10 and 11 with .NET Framework 4.8 and at least one Windows OCR language pack. The interface is in Turkish.
 
-1. [Download Sniply.exe][download] and open it. No installation is required.
+1. [Download Sniply.exe][download] and open it. No installation is required. (Or install via [Scoop](https://scoop.sh): `scoop bucket add sniply https://github.com/yucazer0/SnipLingo && scoop install sniply`.)
 2. Click the shortcut field next to **Yazıyı kopyala** (Copy) or **Çevir** (Translate), then press the key, key combination or mouse button you want to use. Choose a different shortcut for each action.
 3. Under **Okuma dili**, select the language of the text you want to translate. For help adding a language, select **Başka dil ekle**.
 4. Select **Uygula** (Apply), then **Başlat** (Start). Sniply stays available in the system tray.
@@ -68,7 +68,7 @@ Bir görselde, duraklatılmış videoda, belgede veya uygulamada okumak istediğ
 
 Sniply, Windows 10 ve 11’de çalışır. .NET Framework 4.8 ve en az bir Windows metin tanıma (OCR) dil paketi gerekir. Uygulama arayüzü Türkçedir.
 
-1. [Sniply.exe dosyasını indir][download] ve aç. Kurulum gerekmez.
+1. [Sniply.exe dosyasını indir][download] ve aç. Kurulum gerekmez. (İstersen [Scoop](https://scoop.sh) ile de kurabilirsin: `scoop bucket add sniply https://github.com/yucazer0/SnipLingo && scoop install sniply`.)
 2. **Yazıyı kopyala** veya **Çevir** seçeneğinin yanındaki kısayol kutusuna tıkla. Kullanmak istediğin tuşa, tuş kombinasyonuna veya fare düğmesine bas. İki işlem için farklı kısayollar seç.
 3. **Okuma dili** bölümünden çevireceğin metnin yazıldığı dili seç. Aradığın dil listede yoksa **Başka dil ekle** bağlantısından kurulum rehberini aç.
 4. Önce **Uygula**’ya, ardından **Başlat**’a tıkla. Pencere kapanır ve Sniply görev çubuğunun bildirim alanında çalışmaya devam eder.

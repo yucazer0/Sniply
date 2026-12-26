@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: yucazer0.Sniply
+PackageVersion: 1.1.1
+PackageLocale: en-US
+Publisher: yucazer0
+PublisherUrl: https://github.com/yucazer0
+PackageName: Sniply
+PackageUrl: https://github.com/yucazer0/SnipLingo
+License: Freeware
+ShortDescription: Lightweight Windows tray tool to copy or translate text from any screen area using Windows OCR.
+Tags:
+- ocr
+- screenshot
+- translate
+- clipboard
+- utility
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

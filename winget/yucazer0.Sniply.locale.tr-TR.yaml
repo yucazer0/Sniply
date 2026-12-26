@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.6.0.schema.json
+
+PackageIdentifier: yucazer0.Sniply
+PackageVersion: 1.1.1
+PackageLocale: tr-TR
+Publisher: yucazer0
+PublisherUrl: https://github.com/yucazer0
+PackageName: Sniply
+PackageUrl: https://github.com/yucazer0/SnipLingo
+License: Freeware
+ShortDescription: Windows OCR ile ekranın herhangi bir yerindeki yazıyı kopyalayan veya çeviren hafif tepsi aracı.
+Tags:
+- ocr
+- ekran-goruntusu
+- ceviri
+- pano
+ManifestType: locale
+ManifestVersion: 1.6.0

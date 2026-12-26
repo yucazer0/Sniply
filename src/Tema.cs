@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -49,6 +50,33 @@ namespace Sniply
         public static readonly Color Tus = Color.FromArgb(57, 48, 64);
         public static readonly Color Vurgu = Color.FromArgb(255, 135, 94);
         static readonly Color Yazi = Color.FromArgb(251, 246, 252);
+        static readonly Dictionary<string, Font> fontlar = new Dictionary<string, Font>();
+
+        public static Font YaziTipi(string ad, float boy, FontStyle bicim)
+        {
+            string anahtar = ad + "|" + boy.ToString(System.Globalization.CultureInfo.InvariantCulture) + "|" + (int)bicim;
+            Font f;
+            if (!fontlar.TryGetValue(anahtar, out f))
+            {
+                f = new Font(ad, boy, bicim);
+                fontlar[anahtar] = f;
+            }
+            return f;
+        }
+
+        public static Font YaziTipi(float boy, bool kalin)
+        {
+            return YaziTipi("Segoe UI", boy, kalin ? FontStyle.Bold : FontStyle.Regular);
+        }
+
+        public static void Temizle()
+        {
+            foreach (Font f in fontlar.Values)
+            {
+                try { f.Dispose(); } catch { }
+            }
+            fontlar.Clear();
+        }
 
         public static void Pencere(Form form)
         {
@@ -63,7 +91,7 @@ namespace Sniply
         public static Label Etiket(string text, int x, int y, float boy, bool kalin)
         {
             return new Label { Text = text, AutoSize = true, Location = new Point(x, y),
-                Font = new Font("Segoe UI", boy, kalin ? FontStyle.Bold : FontStyle.Regular),
+                Font = YaziTipi(boy, kalin),
                 ForeColor = kalin ? Yazi : Color.FromArgb(193, 182, 199) };
         }
 
@@ -98,7 +126,7 @@ namespace Sniply
             b.ForeColor = ana ? Color.FromArgb(51, 5, 39) : Yazi;
             b.FlatAppearance.MouseOverBackColor = ana ? Vurgu : Color.FromArgb(77, 64, 85);
             b.Cursor = Cursors.Hand;
-            if (ana) b.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            if (ana) b.Font = YaziTipi(10, true);
         }
 
         public static void SatirlariCiz(Graphics g, float olcek)
