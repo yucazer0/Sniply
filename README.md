@@ -4,6 +4,10 @@ Copy or translate text from any part of your Windows screen, even when you can�
 
 **[Download Sniply for Windows][download]** · [Quick start](#quick-start) · [Türkçe](#türkçe)
 
+![Sniply demo](Sniply-demo.gif)
+
+*[Watch or download the full 720p video with audio (`Sniply.mp4`)][demo-video]*
+
 ## Two shortcuts, one selection
 
 Press a shortcut and drag a rectangle around text in an image, a paused video, a document or an app. Release the mouse to see the result.
@@ -53,7 +57,7 @@ Sniply checks GitHub for updates automatically. Select **Güncelle** to download
 
 Sniply, Windows’ta fareyle seçemediğin yazıları bile ekran üzerinden kopyalamanı veya çevirmeni sağlar.
 
-**[Windows için Sniply’yi indir][download]** · [Hızlı başlangıç](#hızlı-başlangıç)
+**[Windows için Sniply’yi indir][download]** · [Hızlı başlangıç](#hızlı-başlangıç) · [Tanıtım videosu (MP4)][demo-video]
 
 ### İki kısayol, tek seçim
 
@@ -94,4 +98,5 @@ Sniply, GitHub’daki güncellemeleri otomatik olarak denetler. Yeni sürümü i
 - **Çeviri için internet gerekir.** Sniply, tanınan metni çeviri için Google’a gönderir. Ekran görüntüsü bilgisayarında kalır. Parolaları veya gizli bilgileri çevirmekten kaçın. Çeviride kullanılan resmî olmayan Google bağlantısı zaman zaman kesilebilir veya kullanım sınırına takılabilir.
 - **Önemli bilgileri kontrol et.** Küçük yazılarda ve `0` ile `O` gibi benzer karakterlerde okuma hataları olabilir. Metnin diline uygun OCR paketini kullan ve mümkünse seçimden önce yazıyı büyüt.
 
-[download]: https://github.com/yucazer0/SnipLingo/releases/latest/download/Sniply.exe
+[download]: https://github.com/yucazer0/Sniply/releases/latest/download/Sniply.exe
+[demo-video]: https://github.com/yucazer0/Sniply/releases/download/v1.1.1/Sniply.mp4
