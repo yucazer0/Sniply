@@ -6,7 +6,7 @@ Copy or translate text from any part of your Windows screen, even when you can�
 
 ![Sniply demo](Sniply-demo.gif)
 
-*[Watch or download the full 720p video with audio (`Sniply.mp4`)][demo-video]*
+*The animation above plays right here. To get the 720p version with sound, [download Sniply.mp4][demo-video].*
 
 ## Two shortcuts, one selection
 
@@ -57,7 +57,7 @@ Sniply checks GitHub for updates automatically. Select **Güncelle** to download
 
 Sniply, Windows’ta fareyle seçemediğin yazıları bile ekran üzerinden kopyalamanı veya çevirmeni sağlar.
 
-**[Windows için Sniply’yi indir][download]** · [Hızlı başlangıç](#hızlı-başlangıç) · [Tanıtım videosu (MP4)][demo-video]
+**[Windows için Sniply’yi indir][download]** · [Hızlı başlangıç](#hızlı-başlangıç) · [Sesli video (MP4 indir)][demo-video]
 
 ### İki kısayol, tek seçim
 
